@@ -121,7 +121,27 @@
     ['href', 'target', 'rel', 'data-embed'].forEach(n => a.removeAttribute(n));  // it is a player now, not a link
   }, { once: true }));
 
-  const fills = $$('.fill-text').map(el => ({ el, words: $$('.w', el) }));
+  // Google reviews (Places UI Kit): Google is only contacted after the click
+  $$('[data-google-reviews]').forEach(box => $('button', box).addEventListener('click', async () => {
+    const tpl = $('template', box), msg = $('[data-status]', box);
+    $('button', box).disabled = true;
+    try {
+      if (!window.google?.maps?.importLibrary) await new Promise((ok, fail) => {
+        window.__tcwMaps = ok;
+        const s = document.createElement('script');
+        s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(box.dataset.key)}&v=weekly&loading=async&callback=__tcwMaps`;
+        s.onerror = fail;
+        document.head.append(s);
+      });
+      await google.maps.importLibrary('places');
+      box.replaceChildren(tpl.content.cloneNode(true));
+    } catch (e) {
+      msg.textContent = box.dataset.error;
+      $('button', box).disabled = false;
+    }
+  }));
+
+  const fills =$$('.fill-text').map(el => ({ el, words: $$('.w', el) }));
 
   // Header state is needed even with reduced motion
   const headerState = () => hdr && hdr.classList.toggle('scrolled', scrollY > 24);
@@ -142,6 +162,7 @@
     if (el.getBoundingClientRect().top > innerHeight * 0.92) el.classList.add('pre');
     io.observe(el);
   });
+  const fx = $('#effects');
   if (fx && fx.getBoundingClientRect().top > innerHeight) { fx.classList.add('icons-pre'); io.observe(fx); }
 
   // Count-up numbers (final value stays in the markup)

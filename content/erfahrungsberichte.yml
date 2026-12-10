@@ -9,3 +9,13 @@ hero:
 
 # Nur echte Bewertungen mit Zustimmung der Person eintragen. Solange die Liste leer ist, wird der Bereich nicht angezeigt.
 reviews: []
+
+# Place ID und API-Key kommen aus "Allgemein". Ohne Place ID wird der Bereich ausgeblendet.
+google:
+  heading: Google-Bewertungen
+  text: Lies, was unsere Patient*innen auf Google über uns schreiben – oder teile deine eigene Erfahrung.
+  view_label: Google-Bewertungen ansehen
+  write_label: Jetzt bewerten
+  load_label: Google-Bewertungen hier laden
+  load_note: Beim Laden werden Daten (z. B. deine IP-Adresse) an Google übertragen.
+  error_label: Die Bewertungen konnten gerade nicht geladen werden. Bitte versuche es später noch einmal.

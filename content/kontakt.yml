@@ -1,5 +1,5 @@
 title: Kontakt
-description: 'Kontakt – The Chiropractor Wien, Joanelligasse 10/11, 1060 Wien. Tel.: +43 660 6276758, info@thechiropractor.at. Termin online buchen.'
+description: 'Kontakt – The Chiropractor Wien, Joanelligasse 10/Top 11, 1060 Wien. Tel.: +43 660 6276758, info@thechiropractor.at. Termin online buchen.'
 
 hero:
   image: /img/t-ak.jpg
@@ -12,3 +12,38 @@ maps_label: Google Maps
 phone_label: 'Tel.:'
 email_label: 'Mail:'
 hours_label: Öffnungszeiten
+pause_label: Mittagspause
+
+prices:
+  heading: Behandlungen & Preise
+  items:
+    - name: Ausführliche Erstuntersuchung (60 Min.)
+      price: 180 €
+    - name: Folgebehandlung
+      price: 70 €
+    - name: Behandlung (45 Min.)
+      price: 110 €
+    - name: Behandlung (60 Min.)
+      price: 130 €
+
+# Einträge mit "maps" bekommen einen Google-Maps-Link (Suchbegriff oder Adresse)
+directions:
+  heading: Anfahrt & Parken
+  maps_label: Google Maps
+  groups:
+    - label: U-Bahn
+      items:
+        - text: U2 Museumsquartier – ca. 10 Gehminuten
+        - text: U3 Neubaugasse – ca. 7 Gehminuten
+        - text: U4 Kettenbrückengasse – ca. 6 Gehminuten
+    - label: Bus
+      items:
+        - text: 57A – Haltestelle Köstlergasse oder Haus des Meeres
+        - text: 14A – Haltestelle Haus des Meeres
+        - text: 13A – Haltestelle Haus des Meeres
+    - label: Parkmöglichkeiten
+      items:
+        - text: WIPARK Parkhaus Windmühlgasse (Haus des Meeres), Windmühlgasse 22, 1060 Wien – nur ca. 200 Meter Fußweg bis zu unserer Praxis.
+          maps: WIPARK Garage Windmühlgasse, Windmühlgasse 22, 1060 Wien
+        - text: Parkmöglichkeiten im Bereich der U4-Station Kettenbrückengasse – nur ca. 200 Meter Fußweg bis zu unserer Praxis.
+          maps: Parken U4 Kettenbrückengasse, Wien

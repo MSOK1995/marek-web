@@ -31,6 +31,40 @@
   </div>
 </section>
 {% endif %}
+{% if site.google_place_id %}
+{% set pid = site.google_place_id | urlq %}
+
+<!-- Google-Bewertungen: links to the Google profile; live reviews load only after a click (assets/site.js) -->
+<section class="sec">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <h2 class="rv t-h2">{{ page.google.heading }}</h2>
+      <p class="rv t-body mt-6" style="--d:.08s">{{ page.google.text }}</p>
+      <div class="rv mt-10 flex flex-wrap gap-4" style="--d:.16s">
+        <a href="https://search.google.com/local/reviews?placeid={{ pid }}" target="_blank" rel="noopener" class="btn btn-outline">{{ page.google.view_label }}</a>
+        <a href="https://search.google.com/local/writereview?placeid={{ pid }}" target="_blank" rel="noopener" class="btn btn-primary">{{ page.google.write_label }}</a>
+      </div>
+    </div>
+{% if site.google_maps_api_key %}
+    <div class="rv lg:col-span-5 lg:col-start-8" style="--d:.24s" data-google-reviews data-key="{{ site.google_maps_api_key }}" data-error="{{ page.google.error_label }}">
+      <div class="flex flex-col items-start gap-3 rounded-[4px] p-8 ring-1 ring-line">
+        <button type="button" class="btn btn-outline">{{ page.google.load_label }}</button>
+        <p class="t-small">{{ page.google.load_note }} <a href="/datenschutz" class="underline underline-offset-2">Datenschutz</a></p>
+        <p class="t-small" data-status role="status"></p>
+      </div>
+      <template>
+        <gmp-place-details class="gmp-reviews">
+          <gmp-place-details-place-request place="{{ site.google_place_id }}"></gmp-place-details-place-request>
+          <gmp-place-rating></gmp-place-rating>
+          <gmp-place-reviews></gmp-place-reviews>
+          <gmp-place-attribution></gmp-place-attribution>
+        </gmp-place-details>
+      </template>
+    </div>
+{% endif %}
+  </div>
+</section>
+{% endif %}
 
 <section class="sec sec-sand">
   {{ steps("h2") }}

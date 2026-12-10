@@ -11,7 +11,7 @@
       <p>Tel.: <a href="tel:{{ site.phone | tel }}" class="num text-[#F3F4F6] hover:underline">{{ site.phone }}</a></p>
       <p>Mail: <a href="mailto:{{ site.email }}" class="text-[#F3F4F6] hover:underline">{{ site.email }}</a></p>
     </address>
-    <div class="grid w-full min-w-0 max-w-[26rem] grid-cols-3 content-start gap-3 lg:col-span-4 lg:max-w-none lg:grid-cols-2 xl:grid-cols-3">
+    <div class="grid w-full min-w-0 max-w-[26rem] content-start gap-3 lg:col-span-4 lg:max-w-none {{ 'grid-cols-2' if site.associations | length == 4 else 'grid-cols-3 lg:grid-cols-2 xl:grid-cols-3' }}">
 {% for a in site.associations %}
 {% if a.style == "dark" %}
       <div class="grid aspect-[3/2] min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[3px] border border-[#374151] p-3"><img src="{{ a.image }}" alt="{{ a.alt }}" sizes="(min-width: 1024px) 150px, 30vw" class="h-full w-full object-contain" loading="lazy"></div>

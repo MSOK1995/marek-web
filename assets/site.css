@@ -252,3 +252,6 @@ body.has-hero #hdr:not(.scrolled):not(.menu-open) .logo { filter: brightness(0) 
   .tl-fill { transform: none !important; }
   .photo img { transition: none; }
 }
+
+/* Google reviews (Places UI Kit): site font, light theme; Google recommends 250–400px width */
+.gmp-reviews { display: block; max-width: 400px; color-scheme: light; --gmp-mat-font-family: Archivo, system-ui, sans-serif; border-radius: 4px; }

@@ -44,9 +44,46 @@
       <dl class="rv grid grid-cols-[auto_1fr] content-center gap-x-8 gap-y-3 bg-paper p-8 sm:gap-x-10 sm:p-10 md:col-span-2" style="--d:.08s">
 {% for o in site.opening_hours %}
         <dt class="t-small">{{ o.days }}</dt>
-        <dd class="num{{ ' text-muted' if 'geschlossen' in o.hours | lower }}">{{ o.hours }}</dd>
+        <dd class="num{{ ' text-muted' if 'geschlossen' in o.hours | lower }}">{{ o.hours }}{% if o.pause %}<span class="t-small block">{{ page.pause_label }} {{ o.pause }}</span>{% endif %}</dd>
 {% endfor %}
       </dl>
+  </div>
+{% endif %}
+{% if page.prices and page.prices['items'] %}
+  <div id="preise" class="wrap mt-px grid scroll-mt-24 gap-px bg-line p-px md:grid-cols-3">
+      <div class="rv flex flex-col bg-paper p-8 sm:p-10">
+        <svg class="text-bronze" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V4a1 1 0 0 1 1-1h8.5l8.5 8.5-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>
+        <h2 class="t-h3 mt-8">{{ page.prices.heading }}</h2>
+      </div>
+      <dl class="rv grid grid-cols-[1fr_auto] content-center gap-x-8 gap-y-3 bg-paper p-8 sm:gap-x-10 sm:p-10 md:col-span-2" style="--d:.08s">
+{% for p in page.prices['items'] %}
+        <dt class="t-small">{{ p.name }}</dt>
+        <dd class="num text-right">{{ p.price }}</dd>
+{% endfor %}
+      </dl>
+  </div>
+{% endif %}
+{% if page.directions and page.directions.groups %}
+  <div id="anfahrt" class="wrap mt-px grid scroll-mt-24 gap-px bg-line p-px md:grid-cols-3">
+      <div class="rv flex flex-col bg-paper p-8 sm:p-10">
+        <svg class="text-bronze" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 14h.01M15.5 14h.01M8 17l-2 4M16 17l2 4"/></svg>
+        <h2 class="t-h3 mt-8">{{ page.directions.heading }}</h2>
+      </div>
+      <div class="rv grid gap-8 bg-paper p-8 sm:p-10 md:col-span-2" style="--d:.08s">
+{% for g in page.directions.groups %}
+        <div>
+          <h3 class="t-small font-semibold">{{ g.label }}</h3>
+          <ul class="mt-3 grid gap-3">
+{% for i in g['items'] %}
+            <li>{{ i.text }}{% if i.maps %}
+              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ i.maps | urlq }}" target="_blank" rel="noopener" class="link ml-1 whitespace-nowrap">{{ page.directions.maps_label }}
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>{% endif %}</li>
+{% endfor %}
+          </ul>
+        </div>
+{% endfor %}
+      </div>
   </div>
 {% endif %}
 </section>

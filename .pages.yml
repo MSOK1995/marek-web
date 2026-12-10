@@ -42,6 +42,7 @@ content:
         fields:
           - { name: days, label: Dni, type: string }
           - { name: hours, label: Čas, type: string }
+          - { name: pause, label: Obedná prestávka, type: string, description: 'Voliteľné, napr. 13:00 – 14:00. Prázdne = bez prestávky.' }
       - { name: gbr_number, label: Číslo v Gesundheitsberuferegister, type: string, description: 'Nezobrazuje sa na stránke, len v údajoch pre Google (JSON-LD). Napr. 19-GBR-080590.' }
       - name: same_as
         label: Profily na iných stránkach
@@ -72,8 +73,10 @@ content:
           - { name: url, label: Odkaz, type: string }
           - { name: page, label: Stránka (na zvýraznenie), type: string }
       - { name: copyright, label: Riadok s copyrightom, type: string }
+      - { name: google_place_id, label: Google – Place ID praxe, type: string, description: 'Napr. ChIJ… (nájdeš cez Google Place ID Finder). Z neho sa robia odkazy „Google-Bewertungen ansehen“ a „Jetzt bewerten“ na stránke Erfahrungsberichte. Prázdne = sekcia sa nezobrazí.' }
+      - { name: google_maps_api_key, label: Google – Maps API kľúč, type: string, description: 'Voliteľné. Ak je vyplnený, na Erfahrungsberichte sa dajú zobraziť aktuálne Google recenzie (načítajú sa až po kliknutí návštevníka). Kľúč musí byť v Google Cloud obmedzený na domény webu.' }
       - name: associations
-        label: Asociácie (logá v pätičke)
+        label: Asociácie a kvalifikácie (logá v pätičke a na úvodnej stránke)
         type: object
         list: true
         fields:
@@ -370,6 +373,17 @@ content:
           - { name: text, label: Recenzia, type: text, required: true }
           - { name: rating, label: Hviezdičky (1–5), type: number, options: { min: 1, max: 5 } }
           - { name: date, label: Dátum, type: string, description: "napr. März 2026 (zobrazí sa na webe, preto po nemecky)" }
+      - name: google
+        label: Google recenzie (odkazy sú v Allgemein)
+        type: object
+        fields:
+          - { name: heading, label: Nadpis, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: view_label, label: Text tlačidla „ansehen“, type: string }
+          - { name: write_label, label: Text tlačidla „bewerten“, type: string }
+          - { name: load_label, label: Text tlačidla na načítanie recenzií, type: string }
+          - { name: load_note, label: Upozornenie pod tlačidlom (ochrana údajov), type: string }
+          - { name: error_label, label: Text pri chybe načítania, type: string }
 
   # ------------------------------------------------------------------ Kontakt
   - name: kontakt
@@ -391,6 +405,38 @@ content:
       - { name: phone_label, label: Popis pri telefóne, type: string }
       - { name: email_label, label: Popis pri e-maile, type: string }
       - { name: hours_label, label: Nadpis otváracích hodín, type: string }
+      - { name: pause_label, label: Text pri obednej prestávke, type: string }
+      - name: prices
+        label: Ošetrenia a ceny
+        type: object
+        fields:
+          - { name: heading, label: Nadpis, type: string }
+          - name: items
+            label: Položky
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Ošetrenie, type: string }
+              - { name: price, label: Cena, type: string, description: 'napr. 70 €' }
+      - name: directions
+        label: Anfahrt a parkovanie
+        type: object
+        fields:
+          - { name: heading, label: Nadpis, type: string }
+          - { name: maps_label, label: Text odkazu na Google Maps, type: string }
+          - name: groups
+            label: Skupiny (U-Bahn, Bus, Parkovanie …)
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Názov skupiny, type: string }
+              - name: items
+                label: Položky
+                type: object
+                list: true
+                fields:
+                  - { name: text, label: Text, type: string }
+                  - { name: maps, label: Google Maps – hľadaný výraz alebo adresa, type: string, description: 'Voliteľné. Ak je vyplnené, pri položke sa zobrazí odkaz na Google Maps.' }
 
   # ------------------------------------------------------------------ Právne texty
   - name: impressum

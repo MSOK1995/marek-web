@@ -144,8 +144,12 @@ def opening_hours(rows):
                 sys.exit(f"opening_hours: unknown day in {row['days']!r}")
             if ends:
                 days += DAYS_EN[DAYS.index(ends[0]):DAYS.index(ends[-1]) + 1]
-        opens, closes = (t.replace(".", ":").zfill(5) for t in times)
-        specs.append({"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": opens, "closes": closes})
+        pause = re.findall(r"\d{1,2}[:.]\d{2}", row.get("pause") or "")
+        # a lunch break splits the day into two opening spans
+        spans = [(times[0], pause[0]), (pause[1], times[1])] if len(pause) == 2 else [times]
+        for span in spans:
+            opens, closes = (t.replace(".", ":").zfill(5) for t in span)
+            specs.append({"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": opens, "closes": closes})
     return specs
 
 
@@ -190,8 +194,11 @@ def json_ld(name, page, site, team):
         biz["openingHoursSpecification"] = hours
     if people:
         biz["employee"] = [{"@id": x["@id"]} for x in people]
-    if any(site.get("same_as") or []):
-        biz["sameAs"] = [u for u in site["same_as"] if u]
+    same_as = [u for u in site.get("same_as") or [] if u]
+    if site.get("google_place_id"):
+        same_as.append(f"https://www.google.com/maps/place/?q=place_id:{site['google_place_id']}")
+    if same_as:
+        biz["sameAs"] = same_as
     graph = [biz, {"@type": "WebSite", "@id": site_id, "url": ORIGIN + "/", "name": site["name"],
                    "inLanguage": "de-AT", "publisher": {"@id": biz_id}}] + people
     if name != "index":
