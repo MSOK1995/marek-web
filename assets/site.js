@@ -121,6 +121,10 @@
     ['href', 'target', 'rel', 'data-embed'].forEach(n => a.removeAttribute(n));  // it is a player now, not a link
   }, { once: true }));
 
+  // Kontakt map: on narrow screens it scrolls sideways; start centred on the practice
+  const map = $('[data-map]');
+  if (map) map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+
   // Google reviews: our Worker (/api/reviews, worker.js) fetches them from Google, so the browser never
   // contacts Google. Rendered with textContent only (review text is third-party input). No data = stays hidden.
   const gr = $('[data-google-reviews]');

@@ -12,6 +12,7 @@ Design und Texte entsprechen 1:1 `../html_4` (Produktions-Build). html_4 bleibt 
 | `templates/` | Jinja2-Templates (`base.html`, `partials/`, `pages/`) |
 | `assets/` | CSS, JS, lokale Schriften (`tw-config.js` = Tailwind-Theme) |
 | `img/` | Bilder (= Medienbibliothek im CMS) |
+| `tools/make_map.py` | zeichnet den Lageplan auf der Kontaktseite (`templates/partials/anfahrt-karte.svg`) aus OpenStreetMap-Daten; nur neu ausführen, wenn sich Marker ändern |
 | `build.py` | baut `dist/`: Seiten, Tailwind-CSS, nur verwendete Bilder (zu große Uploads werden auf 2560 px verkleinert), `_headers`, `_redirects`, robots/sitemap |
 
 ## Lokal

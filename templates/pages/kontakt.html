@@ -85,6 +85,13 @@
 {% endfor %}
       </div>
   </div>
+  <!-- Lageplan: inline SVG drawn by tools/make_map.py from OpenStreetMap data; nothing loads from third parties -->
+  <figure class="rv wrap mt-px bg-line p-px">
+    <div class="overflow-x-auto bg-paper" data-map>
+      <div class="min-w-[720px]">{% include "partials/anfahrt-karte.svg" %}</div>
+    </div>
+    <figcaption class="t-small mt-px bg-paper px-8 py-4 sm:px-10">Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline underline-offset-2">OpenStreetMap-Mitwirkende</a></figcaption>
+  </figure>
 {% endif %}
 </section>
 {% endblock %}
