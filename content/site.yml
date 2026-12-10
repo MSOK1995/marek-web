@@ -26,9 +26,7 @@ gbr_number: 19-GBR-080590
 same_as: []
 # Google-Bewertungen (Erfahrungsberichte). Leer = Bereich ausgeblendet.
 # Place ID: https://developers.google.com/maps/documentation/places/web-service/place-id
-# API-Key: öffentlich (steht im Seitenquelltext), in Google Cloud auf die eigenen Domains beschränken.
 google_place_id: ChIJq6-ql0gHbUcR2lqyj0f0ShM
-google_maps_api_key: AIzaSyCIdUA260rYh2tUPKK8sdfa1LHgAPuTkkE
 
 nav:
   - label: Chiropraktik

@@ -5,9 +5,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tcw-cms-ac3d4184",
   "compatibility_date": "2026-09-25",
+  // only /api/* (Google reviews) runs the Worker, everything else is static
+  "main": "worker.js",
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

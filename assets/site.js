@@ -121,27 +121,29 @@
     ['href', 'target', 'rel', 'data-embed'].forEach(n => a.removeAttribute(n));  // it is a player now, not a link
   }, { once: true }));
 
-  // Google reviews (Places UI Kit): Google is only contacted after the click
-  $$('[data-google-reviews]').forEach(box => $('button', box).addEventListener('click', async () => {
-    const tpl = $('template', box), msg = $('[data-status]', box);
-    $('button', box).disabled = true;
-    try {
-      if (!window.google?.maps?.importLibrary) await new Promise((ok, fail) => {
-        window.__tcwMaps = ok;
-        const s = document.createElement('script');
-        s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(box.dataset.key)}&v=weekly&loading=async&callback=__tcwMaps`;
-        s.onerror = fail;
-        document.head.append(s);
-      });
-      await google.maps.importLibrary('places');
-      box.replaceChildren(tpl.content.cloneNode(true));
-    } catch (e) {
-      msg.textContent = box.dataset.error;
-      $('button', box).disabled = false;
-    }
-  }));
+  // Google reviews: our Worker (/api/reviews, worker.js) fetches them from Google, so the browser never
+  // contacts Google. Rendered with textContent only (review text is third-party input). No data = stays hidden.
+  const gr = $('[data-google-reviews]');
+  if (gr) fetch('/api/reviews').then(r => r.ok ? r.json() : {}).then(d => {
+    if (!d.reviews?.length) return;
+    const n = v => v.toLocaleString('de-AT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const stars = v => '★'.repeat(Math.round(v)) + '☆'.repeat(5 - Math.round(v));
+    $('[data-summary]', gr).textContent = d.rating ? `${n(d.rating)} ${stars(d.rating)} · ${d.count} ${gr.dataset.countLabel}` : '';
+    $('[data-list]', gr).replaceChildren(...d.reviews.map(v => {
+      const card = $('template', gr).content.firstElementChild.cloneNode(true);
+      const s = $('[data-stars]', card), a = $('[data-author]', card);
+      s.textContent = stars(v.rating);
+      s.setAttribute('aria-label', `${v.rating} von 5 Sternen`);
+      $('[data-text]', card).textContent = v.text;
+      $('[data-when]', card).textContent = v.when;
+      a.textContent = v.author;
+      if (/^https:\/\//.test(v.authorUri)) a.href = v.authorUri;
+      return card;
+    }));
+    gr.hidden = false;
+  }).catch(() => {});
 
-  const fills =$$('.fill-text').map(el => ({ el, words: $$('.w', el) }));
+  const fills = $$('.fill-text').map(el => ({ el, words: $$('.w', el) }));
 
   // Header state is needed even with reduced motion
   const headerState = () => hdr && hdr.classList.toggle('scrolled', scrollY > 24);

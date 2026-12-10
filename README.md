@@ -60,6 +60,18 @@ npx wrangler deploy -c wrangler.prod.jsonc   # erst wenn die Domain auf Cloudfla
 
 Für Auto-Deploy in Produktion später im Workflow `python build.py --prod` + `npx wrangler deploy -c wrangler.prod.jsonc` verwenden.
 
+## Google-Bewertungen (Erfahrungsberichte)
+
+`worker.js` beantwortet `/api/reviews` (nur `/api/*` startet den Worker, alles andere bleibt statisch) und holt Bewertung, Anzahl und bis zu 5 Rezensionen live über Places API (New). Der Browser der Besucher kontaktiert Google nicht; `assets/site.js` rendert die Daten im Design der Seite. Place ID: `content/site.yml` → `google_place_id`.
+
+Einmalig einrichten:
+1. Google Cloud → APIs: **Places API (New)** aktivieren.
+2. Credentials → API key → *API restrictions*: nur Places API (New). (Keine Website-Beschränkung: der Aufruf kommt vom Server.)
+3. Quotas → Places API (New) → *Place Details* pro Tag begrenzen (z. B. 30), damit das Gratiskontingent nie überschritten wird.
+4. Cloudflare → Workers & Pages → `thechiropractor-at` **und** `tcw-cms-ac3d4184` → Settings → Variables and Secrets → Secret `GOOGLE_PLACES_KEY`.
+
+Lokal: `.dev.vars` mit `GOOGLE_PLACES_KEY=…` (ist in `.gitignore`). Ohne Key oder bei Fehlern bleibt der Bereich ausgeblendet, die Links zu Google bleiben sichtbar.
+
 ## Offen
 
 - Datenschutzerklärung erwähnt noch Google Analytics / Facebook / AdWords, die Seite nutzt diese nicht → rechtlich prüfen lassen.

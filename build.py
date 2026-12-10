@@ -528,6 +528,11 @@ def write_meta(prod, unlisted):
 /wp-content/:page/ /:page 301
 """, encoding="utf-8")
 
+    # Place ID for worker.js (/api/reviews), single source: content/site.yml
+    place = load("site").get("google_place_id")
+    if place:
+        (DIST / "google-place.json").write_text(json.dumps({"place": place}), encoding="utf-8")
+
     (DIST / "_headers").write_text("""/*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff

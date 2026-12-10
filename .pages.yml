@@ -73,8 +73,7 @@ content:
           - { name: url, label: Odkaz, type: string }
           - { name: page, label: Stránka (na zvýraznenie), type: string }
       - { name: copyright, label: Riadok s copyrightom, type: string }
-      - { name: google_place_id, label: Google – Place ID praxe, type: string, description: 'Napr. ChIJ… (nájdeš cez Google Place ID Finder). Z neho sa robia odkazy „Google-Bewertungen ansehen“ a „Jetzt bewerten“ na stránke Erfahrungsberichte. Prázdne = sekcia sa nezobrazí.' }
-      - { name: google_maps_api_key, label: Google – Maps API kľúč, type: string, description: 'Voliteľné. Ak je vyplnený, na Erfahrungsberichte sa dajú zobraziť aktuálne Google recenzie (načítajú sa až po kliknutí návštevníka). Kľúč musí byť v Google Cloud obmedzený na domény webu.' }
+      - { name: google_place_id, label: Google – Place ID praxe, type: string, description: 'Napr. ChIJ… (nájdeš cez Google Place ID Finder). Z neho sa robia odkazy „Google-Bewertungen ansehen“ a „Jetzt bewerten“ a načítavajú sa aktuálne recenzie na stránke Erfahrungsberichte. Prázdne = sekcia sa nezobrazí.' }
       - name: associations
         label: Asociácie a kvalifikácie (logá v pätičke a na úvodnej stránke)
         type: object
@@ -381,9 +380,8 @@ content:
           - { name: text, label: Text, type: text }
           - { name: view_label, label: Text tlačidla „ansehen“, type: string }
           - { name: write_label, label: Text tlačidla „bewerten“, type: string }
-          - { name: load_label, label: Text tlačidla na načítanie recenzií, type: string }
-          - { name: load_note, label: Upozornenie pod tlačidlom (ochrana údajov), type: string }
-          - { name: error_label, label: Text pri chybe načítania, type: string }
+          - { name: count_label, label: Text za počtom recenzií, type: string, description: 'napr. Google-Bewertungen → „4,9 ★★★★★ · 23 Google-Bewertungen“' }
+          - { name: source_label, label: Text pred „Google Maps“ pod recenziami, type: string }
 
   # ------------------------------------------------------------------ Kontakt
   - name: kontakt
